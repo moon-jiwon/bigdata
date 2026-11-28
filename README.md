@@ -19,6 +19,7 @@ Python(pandas, matplotlib, seaborn, scikit-learn)과 Jupyter Notebook으로 진�
 | 10주차 | `week10_1` | 유방암 데이터 분류 (KNN, 결정트리, 랜덤포레스트) |
 | 11주차 | `week11_1`, `week11_2` | 분류 평가지표(정밀도, 재현율, F1), 중고차 가격 회귀 |
 | 12주차 | `week12_1` ~ `week12_3` | 회귀 모델 비교, 미세먼지 분류·회귀, 기상청 Open API 수집과 머신러닝 |
+| 13주차 | `week13_1` | 서울 아파트 실거래가 EDA (전처리, 조건 검색, 구간화, 시각화, 상관관계) |
 
 ## 실행 방법
 
