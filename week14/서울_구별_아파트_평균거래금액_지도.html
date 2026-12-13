@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0571c2af42a0c6b85ea9b7238c24668e {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0571c2af42a0c6b85ea9b7238c24668e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0571c2af42a0c6b85ea9b7238c24668e = L.map(
+                "map_0571c2af42a0c6b85ea9b7238c24668e",
+                {
+                    center: [37.49660747179869, 127.06306914464255],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6c9ff75c7878f2af5d217e2e090e1354 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6c9ff75c7878f2af5d217e2e090e1354.addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            var marker_1653834852bfce3c94d6699a34bac0b9 = L.marker(
+                [37.49660747179869, 127.06306914464255],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_1653834852bfce3c94d6699a34bac0b9.bindTooltip(
+                `<div>
+                     강남구 평균금액(만원) : 254846.54
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_34ca57cb7b9e070bb91511bf9be2cbdd = L.marker(
+                [37.55044921775026, 127.146966784055],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_34ca57cb7b9e070bb91511bf9be2cbdd.bindTooltip(
+                `<div>
+                     강동구 평균금액(만원) : 113230.94
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8d741a67c8ef8e7184724ad1ade224c6 = L.marker(
+                [37.64347990174379, 127.01116957879968],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_8d741a67c8ef8e7184724ad1ade224c6.bindTooltip(
+                `<div>
+                     강북구 평균금액(만원) : 58891.02
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b99d4ba5ae46efa66cfa0db4f7b16c74 = L.marker(
+                [37.56126364652607, 126.8228332375363],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_b99d4ba5ae46efa66cfa0db4f7b16c74.bindTooltip(
+                `<div>
+                     강서구 평균금액(만원) : 82501.9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_e104a8520e0c5b33fa3f4aae498104fe = L.marker(
+                [37.46734332807654, 126.94532861686392],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_e104a8520e0c5b33fa3f4aae498104fe.bindTooltip(
+                `<div>
+                     관악구 평균금액(만원) : 76848.7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6d110ff954d7b9564c807722556afe65 = L.marker(
+                [37.5467461512532, 127.0857331559713],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_6d110ff954d7b9564c807722556afe65.bindTooltip(
+                `<div>
+                     광진구 평균금액(만원) : 130664.27
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7ea5e051a23ec74310ba6f522e3ae4eb = L.marker(
+                [37.49439773850546, 126.8563135780732],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_7ea5e051a23ec74310ba6f522e3ae4eb.bindTooltip(
+                `<div>
+                     구로구 평균금액(만원) : 67616.5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d89b84d863344c678c0181d151f12024 = L.marker(
+                [37.46056283512585, 126.9008780152145],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_d89b84d863344c678c0181d151f12024.bindTooltip(
+                `<div>
+                     금천구 평균금액(만원) : 61855.45
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6f4b38e08dfab5eaff72ae330cbc07d9 = L.marker(
+                [37.65254524298095, 127.07503350587491],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_6f4b38e08dfab5eaff72ae330cbc07d9.bindTooltip(
+                `<div>
+                     노원구 평균금액(만원) : 61499.93
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5e3dd9ce1ec645cb26c7fe5617cd2ad1 = L.marker(
+                [37.66913448216766, 127.03232450456277],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_5e3dd9ce1ec645cb26c7fe5617cd2ad1.bindTooltip(
+                `<div>
+                     도봉구 평균금액(만원) : 53734.11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6523834652dccdfc2b73ba26c29a4a9c = L.marker(
+                [37.58188701487115, 127.05489679515809],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_6523834652dccdfc2b73ba26c29a4a9c.bindTooltip(
+                `<div>
+                     동대문구 평균금액(만원) : 84008.19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6ac9a1df5f21b7d0326c94ee966cba2e = L.marker(
+                [37.49878815473702, 126.95165522507963],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_6ac9a1df5f21b7d0326c94ee966cba2e.bindTooltip(
+                `<div>
+                     동작구 평균금액(만원) : 120115.29
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7e698dc8c737e5ff9ee1139759f6038f = L.marker(
+                [37.559289050908056, 126.90822582944568],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_7e698dc8c737e5ff9ee1139759f6038f.bindTooltip(
+                `<div>
+                     마포구 평균금액(만원) : 135677.8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_889f77d82db64ff0bec4aee52e29e30f = L.marker(
+                [37.57782532371964, 126.93901477789076],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_889f77d82db64ff0bec4aee52e29e30f.bindTooltip(
+                `<div>
+                     서대문구 평균금액(만원) : 95516.71
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d1b05b09dcf53ebf99dea58584aef1eb = L.marker(
+                [37.47329658422604, 127.0311833410372],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_d1b05b09dcf53ebf99dea58584aef1eb.bindTooltip(
+                `<div>
+                     서초구 평균금액(만원) : 251729.95
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b0c65538dd7a1d6ecd919480e2e2bf0f = L.marker(
+                [37.551037473234686, 127.04106256803482],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_b0c65538dd7a1d6ecd919480e2e2bf0f.bindTooltip(
+                `<div>
+                     성동구 평균금액(만원) : 148307.48
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_abbbff3460a88d462296aca1c80a13c2 = L.marker(
+                [37.605660343555456, 127.01760994384848],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_abbbff3460a88d462296aca1c80a13c2.bindTooltip(
+                `<div>
+                     성북구 평균금액(만원) : 80670.88
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_3f316759ce0b558562a0d6ad69e2719a = L.marker(
+                [37.50563854268237, 127.11531253263418],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_3f316759ce0b558562a0d6ad69e2719a.bindTooltip(
+                `<div>
+                     송파구 평균금액(만원) : 173116.31
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c0cc9464e2dc804e10477eff38a0296e = L.marker(
+                [37.524809574049954, 126.85554775551076],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_c0cc9464e2dc804e10477eff38a0296e.bindTooltip(
+                `<div>
+                     양천구 평균금액(만원) : 125897.06
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_97aec2529c0dd92bf7dea45d343e017f = L.marker(
+                [37.52229266033868, 126.91018758989804],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_97aec2529c0dd92bf7dea45d343e017f.bindTooltip(
+                `<div>
+                     영등포구 평균금액(만원) : 120135.52
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1dea20f825a1383db8e87714fad21628 = L.marker(
+                [37.53139647887558, 126.97993429465974],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_1dea20f825a1383db8e87714fad21628.bindTooltip(
+                `<div>
+                     용산구 평균금액(만원) : 215360.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7ed2a89f54681d6ba5ed8ebf9a31f794 = L.marker(
+                [37.61927883396263, 126.9269974118506],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_7ed2a89f54681d6ba5ed8ebf9a31f794.bindTooltip(
+                `<div>
+                     은평구 평균금액(만원) : 77275.92
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9669722ca15d0f464657597de22290e1 = L.marker(
+                [37.59493553083442, 126.97728595216468],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_9669722ca15d0f464657597de22290e1.bindTooltip(
+                `<div>
+                     종로구 평균금액(만원) : 114017.41
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f2b08026459a1944fa215f2358c0e976 = L.marker(
+                [37.56013388085432, 126.99585247415808],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_f2b08026459a1944fa215f2358c0e976.bindTooltip(
+                `<div>
+                     중구 평균금액(만원) : 109464.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fb2506305c31ba2516c94a234a80734b = L.marker(
+                [37.59785446746105, 127.09285327238996],
+                {
+}
+            ).addTo(map_0571c2af42a0c6b85ea9b7238c24668e);
+        
+    
+            marker_fb2506305c31ba2516c94a234a80734b.bindTooltip(
+                `<div>
+                     중랑구 평균금액(만원) : 62275.15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
